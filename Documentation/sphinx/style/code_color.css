@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/*
+ * Copyright 2026 Jiamu Sun <39@barroit.sh>
+ */
+
+@container style(--dark-mode: y) {
+
+/* Reset token colors supplied by the Sphinx/Pygments theme */
+.highlight [class] {
+	color: #a8a8a8 !important;
+}
+
+/* String literals and format placeholders */
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .si {
+	color: #ce9178 !important;
+}
+
+/* Control keywords and primitive types */
+.highlight .k,
+.highlight .kd,
+.highlight .kt {
+	color: #569cd6 !important;
+}
+
+/* CSS selectors and JSX tags */
+.highlight-css .highlight .nt,
+.highlight-css .highlight .nc,
+.highlight-css .highlight .nn,
+.highlight-css .highlight .nd,
+.highlight-jsx .highlight .nt,
+.highlight-tsx .highlight .nt {
+	color: #569cd6 !important;
+}
+
+/* CMake commands */
+.highlight-cmake .highlight .nb {
+	color: #569cd6 !important;
+}
+
+/* Decimal and integer numbers */
+.highlight .mi,
+.highlight .mf {
+	color: #acc4a0 !important;
+}
+
+} /* @container style(--dark-mode: y) */

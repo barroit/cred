@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+menu "Runtime defaults"
+
+config UTF8_LOCALE
+	string "Default UTF-8 LC_CTYPE locale"
+	default "$(utf8-locale)"
+	help
+	  Fallback UTF-8 locale used for LC_CTYPE when the LC_CTYPE environment
+	  variable isn't set to a usable UTF-8 locale.
+
+	  If empty or unusable, runtime initialization falls back to common
+	  C.UTF-8 locale variants.
+
+config PR_TIME
+	bool "Prefix debug messages with a monotonic timestamp"
+	help
+	  Prefixes pr_debug() output with a monotonic timestamp.
+
+config PR_BUF_SIZE
+	int "Print formatting buffer size"
+	default 2048
+	help
+	  Maximum number of bytes for a formatted output line and each write
+	  queue slot.
+
+config WQ_QUEUE_LEN
+	int "Write queue length"
+	default 512
+	help
+	  Number of message slots in the write queue.
+	  Each slot reserves PR_BUF_SIZE bytes.
+
+	  When the ring is full, writes are synchronous until
+	  the worker drains the queue.
+
+endmenu # Runtime defaults

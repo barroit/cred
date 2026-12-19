@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+build/$(name): build/command/main/entry
+	cp $< $@
+
+build/command/%/entry: build/.flags.ld $(obj-lib)
+	mkdir -p $(@D)
+	$(CC) $(filter %.o,$^) \
+	      $(filter %.a,$^) \
+	      $(LDFLAGS) \
+	      -o $@

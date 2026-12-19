@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+{
+   "files.associations": {
+      "**/kconfig/*": "plaintext",
+      "**/mbuild/*": "makefile",
+      "**/patch/*": "plaintext",
+      "**/*.awk": "plaintext",
+   },
+   "search.exclude": {
+      "**/kconfiglib": true,
+      "**/tapview": true,
+   },
+   "git.ignoredRepositories": [
+      "kconfiglib",
+      "tapview",
+   ],
+   "C_Cpp.default.cStandard": "gnu17",
+   "C_Cpp.default.includePath": [
+      "${workspaceFolder}/include",
+      "${workspaceFolder}/t/unit/include",
+   ],
+   "C_Cpp.default.forcedInclude": [
+      "${workspaceFolder}/include/generated/build.h",
+      "${workspaceFolder}/include/generated/config.h",
+      "${workspaceFolder}/include/generated/features.h",
+      "${workspaceFolder}/include/generated/worktree.h",
+   ],
+   "C_Cpp.default.defines": [
+      "_GNU_SOURCE",
+   ],
+}

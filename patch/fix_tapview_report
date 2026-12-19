@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+--- a/tapview/tapview
++++ b/tapview/tapview
+@@ -175,7 +175,7 @@
+ 		    if directive "$line" [Ss][Kk][Ii][Pp]
+ 		    then
+ 			ship_line "$line"
+-			echo "${report}"
++			printf '%s' "${report}"
+ 			exit 1	# Not specified in the standard whether this should exit 1 or 0
+ 		    fi
+ 		    context_set plan "${line}"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+.PHONY: clean distclean
+
+distclean:
+	rm -rf build include/config include/generated
+
+clean:
+	rm -rf build/lib build/command build/$(name) build/t \
+	       include/generated/command
+	find command -name '*_entry.c' -exec rm -f {} +

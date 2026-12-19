@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+.PHONY: install uninstall
+
+install: build/$(name)
+	mkdir -p $(HOME)/.local/bin
+	install -m $$(umask -S) $< $(HOME)/.local/bin/$(name)
+
+uninstall:
+	rm -f $(HOME)/.local/bin/$(name)
