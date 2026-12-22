@@ -1,8 +1,10 @@
 # General
 
-- Target Unix-like OSs and GNU C17 only.
+- Target Unix-like OSs, 64-bit CPUs, and GNU C17 only.
 - Don't nest function calls (including inside macros). Assign the result of the inner call to a variable before passing it to another call.
 - Declare one variable per line (don't write `int a, b;`).
+- Use `uint64_t` for all flags.
+- Don't add `break;` at the end of the last branch of a `switch` statement.
 - Don't compile any program or documentation.
 - Don't stage or unstage changes in the Git index.
 
