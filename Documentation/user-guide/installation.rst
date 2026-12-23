@@ -122,7 +122,7 @@ Print the installed version:
 Uninstallation
 ==============
 
-From the bootstrapped and configured repository tree, remove the executable:
+From the repository tree, remove the executable:
 
 .. code-block:: shell
 
