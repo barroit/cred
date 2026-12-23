@@ -9,28 +9,15 @@ endif
 
 MAKEFLAGS += -rRL
 
-build_targets := build/.flags.% build/%.o include/%/cmdtab.h \
-		 build/%/entry build/$(name)% build/t/unit/% \
-		 install uninstall miku
-current_targets := $(or $(MAKECMDGOALS),miku)
+.DEFAULT_GOAL := build/$(name)
 
-print_db := $(findstring p,$(firstword $(MAKEFLAGS)))
-no_print_db := $(if $(print_db),,1)
-on_build := $(and $(no_print_db),$(filter $(build_targets),$(current_targets)))
+include mbuild/helper
 
-define mv-stale-f
-	test -f $(2) && cmp -s $(1) $(2) && test -z "$(3)" || { \
-		mv $(1) $(2) && \
-		touch $(2) && \
-		$(if $(4),printf '%s >$(2)\n' '$(subst ','"'"',$(4))',:); \
-	}
-endef
+users-bootstrap := alldefconfig menuconfig \
+		   include/generated/build.h include/generated/features.h
 
-define mv-stale-c
-	trap 'rm -f .tmp-$$$$' EXIT; \
-	($(1)) >.tmp-$$$$; \
-	$(call mv-stale-f,.tmp-$$$$,$(2),$(3),$(1))
-endef
+users-configure := build/.flags.% build/%.o build/%/entry build/t/unit/% \
+		   $(.DEFAULT_GOAL) install
 
 build/$(name):
 
@@ -39,22 +26,25 @@ build/$(name):
 include mbuild/bootstrap
 include mbuild/kconfig
 
-ifneq ($(on_build),)
-  # Make sure bootstrap is done.
+ifneq ($(or $(call need-stage,$(users-bootstrap)), \
+	    $(call need-stage,$(users-configure))),)
   include build/.bootstrap
 
   include build/probe/cc/features
   include build/probe/ld/features
-
-  include include/config/auto.conf
-
-  include build/command/.cmdtree
 
   CC := $(file <build/probe/cc/id)
   LD := $(file <build/probe/ld/id)
 
   USE_GCC := $(if $(filter gcc,$(CC)),y)
   USE_CLANG := $(if $(filter clang,$(CC)),y)
+
+  ifneq ($(call need-stage,$(users-configure)),)
+    include build/.configure
+
+    include include/config/auto.conf
+    include build/command/.cmdtree
+  endif
 endif
 
 include mbuild/flags
@@ -64,7 +54,7 @@ include mbuild/executable
 
 include mbuild/install
 
-ifneq ($(or $(print_db),$(CONFIG_TESTS)),)
+ifneq ($(CONFIG_TESTS),)
   include mbuild/test_unit
   include mbuild/test_cmd
 endif
