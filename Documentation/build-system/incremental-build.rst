@@ -40,5 +40,5 @@ build/.flags.cc
 build/.flags.ld
 	Contains LDFLAGS. Changes relink the executable and unit tests.
 
-Each file depends on the .force target and uses the mv_stale_c Make macro to
+Each file depends on the .force target and uses the mv-stale-c Make macro to
 update the file only when the evaluated flags change or the file is missing.
