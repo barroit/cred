@@ -8,16 +8,23 @@
       "**/*.awk": "plaintext",
    },
    "search.exclude": {
+      "**/.tmp": true,
       "**/kconfiglib": true,
+      "**/libsodium": true,
+      "**/sqlite": true,
       "**/tapview": true,
    },
    "git.ignoredRepositories": [
       "kconfiglib",
+      "libsodium",
+      "sqlite",
       "tapview",
    ],
    "C_Cpp.default.cStandard": "gnu17",
    "C_Cpp.default.includePath": [
       "${workspaceFolder}/include",
+      "${workspaceFolder}/libsodium/src/libsodium/include",
+      "${workspaceFolder}/sqlite/build",
       "${workspaceFolder}/t/unit/include",
    ],
    "C_Cpp.default.forcedInclude": [

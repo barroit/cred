@@ -57,7 +57,9 @@ CFLAGS += -Wall \
 	  -Wshadow \
 	  -Wno-parentheses
 
-CFLAGS += -iquote include
+CFLAGS += -iquote include \
+	  -iquote libsodium/src/libsodium/include \
+	  -iquote sqlite/build
 
 CFLAGS += -include include/generated/config.h
 

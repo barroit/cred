@@ -3,9 +3,24 @@
 build/$(name): build/command/main/entry
 	cp $< $@
 
-build/command/%/entry: build/.flags.ld $(obj-lib)
+build/command/%/entry: build/.flags.ld $(obj-lib) \
+		       build/libsodium.a build/libsqlite3.a
 	mkdir -p $(@D)
 	$(CC) $(filter %.o,$^) \
 	      $(filter %.a,$^) \
 	      $(LDFLAGS) \
 	      -o $@
+
+build/libsodium.a: libsodium/src/libsodium/.libs/libsodium.a
+	mkdir -p $(@D)
+	ln -f $< $@
+
+libsodium/src/libsodium/.libs/libsodium.a: scripts/build-libsodium.sh
+	CC=$(CC) scripts/build-libsodium.sh
+
+build/libsqlite3.a: sqlite/build/libsqlite3.a
+	mkdir -p $(@D)
+	ln -f $< $@
+
+sqlite/build/libsqlite3.a: scripts/build-sqlite.sh
+	CC=$(CC) scripts/build-sqlite.sh
