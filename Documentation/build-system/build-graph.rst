@@ -4,7 +4,7 @@
 Executable Build Graph
 ======================
 
-The build graph for the executable is:
+For the root executable, the build graph is:
 
 .. code-block:: text
 
@@ -22,15 +22,9 @@ build/command/main/entry and copies it to build/cred.
 Linking
 =======
 
-Each tree in the command tree produces an entry executable. See
-:doc:`command-generation`.
+Each tree in the command tree has a link rule under build/command/%/entry in
+mbuild/executable that can produce an entry executable when requested. See
+:ref:`build-system/command-generation:Makefile Rules`.
 
-mbuild/executable defines the link rule build/command/%/entry.
-
-The rule links the object files and external static archives using the linker
-flags configured in mbuild/flags. Additional prerequisites are supplied by each
-tree's .cmdnode. See :ref:`build-system/command-generation:Makefile Rules`.
-
-The library object list (obj-lib) is defined in mbuild/compile. External static
-archives are built ahead of time by scripts/build-\*.sh and hard-linked into
-build/ by mbuild/executable.
+External static archives are built ahead of time by scripts/build-\*.sh and
+hard-linked into build/ by mbuild/executable.
