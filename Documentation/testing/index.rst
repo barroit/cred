@@ -4,9 +4,6 @@
 Testing
 =======
 
-This section covers the testing infrastructure used to verify cred library
-components.
-
 .. toctree::
    :maxdepth: 1
 

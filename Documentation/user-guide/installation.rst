@@ -4,8 +4,8 @@
 Installation
 ============
 
-This document describes how to build and install cred on Ubuntu 26.04,
-including Ubuntu 26.04 Server and Ubuntu 26.04 Server (minimal).
+These steps cover building and installing cred on Ubuntu 26.04, including
+Ubuntu 26.04 Server and Ubuntu 26.04 Server (minimal).
 
 Quick Installation
 ==================
@@ -102,7 +102,7 @@ Install the executable:
 
 	make install
 
-``make install`` copies cred to $HOME/.local/bin.
+``make install`` installs cred to $HOME/.local/bin.
 
 Verification
 ============

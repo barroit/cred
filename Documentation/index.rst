@@ -9,8 +9,6 @@ This is the top level of the cred documentation tree.
 User Documentation
 ==================
 
-Building and installing cred.
-
 .. toctree::
    :maxdepth: 2
 
@@ -18,8 +16,6 @@ Building and installing cred.
 
 Developer Documentation
 =======================
-
-The build system, core utility APIs, and testing infrastructure.
 
 .. toctree::
    :maxdepth: 2
